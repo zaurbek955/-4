@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Jost',system-ui,sans-serif;color:#2a1922;background:#fff6f9;-webkit-font-smoothing:antialiased}
+  a{color:#c2306b;text-decoration:none}
+  a:hover{color:#9c1f52}
+  ::selection{background:#fbc8da}
+  input,textarea,select,button{font-family:inherit}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:#edbccd;border-radius:8px}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes slideIn{from{transform:translateX(100%)}to{transform:none}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+  <!-- Announcement -->
+  <div style="background:#fddbe6;color:#9c1f52;font-size:13px;letter-spacing:.03em;text-align:center;padding:9px 16px;display:flex;justify-content:center;gap:28px;flex-wrap:wrap">
+    <span>Бесплатная доставка при заказе от 5 000 ₽</span>
+    <span style="opacity:.4">|</span>
+    <span>−10% на первый заказ по промокоду <b style="color:#c2306b">SINTOAM10</b></span>
+  </div>
+
+  <!-- Header -->
+  <header style="position:sticky;top:0;z-index:40;background:rgba(253,247,245,.92);backdrop-filter:blur(10px);border-bottom:1px solid #f3d3de">
+    <div style="max-width:1240px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+      <div onClick="{{ goHome }}" style="cursor:pointer;line-height:1">
+        <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:600;letter-spacing:.14em">SINTOAM</div>
+        <div style="font-size:9px;letter-spacing:.42em;color:#c9a24b;margin-top:2px">BEAUTY &amp; ATELIER</div>
+      </div>
+      <nav style="display:flex;gap:22px;margin-left:8px;font-size:14px;letter-spacing:.04em;flex-wrap:wrap">
+        <span onClick="{{ goHome }}" style="cursor:pointer">Главная</span>
+        <span onClick="{{ goCatalog }}" style="cursor:pointer">Каталог</span>
+        <span onClick="{{ goCalc }}" style="cursor:pointer">Калькулятор</span>
+        <span onClick="{{ goReviews }}" style="cursor:pointer">Отзывы</span>
+        <span onClick="{{ goAbout }}" style="cursor:pointer">О магазине</span>
+        <span onClick="{{ goContacts }}" style="cursor:pointer">Контакты</span>
+      </nav>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:flex-end">
+        <div style="position:relative;width:170px;max-width:38vw">
+          <input value="{{ search }}" onInput="{{ onSearch }}" onKeyDown="{{ onSearchKey }}" placeholder="Поиск…" style="width:100%;min-width:0;border:1px solid #edbccd;background:#fff;border-radius:22px;padding:8px 14px;font-size:13px;outline:none;color:#2a1922"/>
+        </div>
+        <span onClick="{{ goAccount }}" title="Аккаунт" style="cursor:pointer;font-size:13px;letter-spacing:.03em">Аккаунт</span>
+        <div onClick="{{ toggleCart }}" style="cursor:pointer;position:relative;background:#e14b86;color:#fff;border-radius:22px;padding:8px 16px;font-size:13px">
+          Корзина
+          <sc-if value="{{ hasCart }}" hint-placeholder-val="{{ false }}"><span style="margin-left:6px;background:#fff;color:#e14b86;border-radius:12px;padding:1px 7px;font-weight:600;font-size:12px">{{ cartCount }}</span></sc-if>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main style="flex:1">
+
+  <!-- ================= HOME ================= -->
+  <sc-if value="{{ v.home }}" hint-placeholder-val="{{ true }}">
+  <div style="animation:fadeIn .4s ease">
+    <!-- Hero -->
+    <section style="max-width:1240px;margin:0 auto;padding:0 24px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center;background:linear-gradient(120deg,#ffeaf1,#ffd6e6 60%,#f7c3d6);border-radius:24px;padding:clamp(26px,5vw,56px);margin-top:24px;overflow:hidden">
+        <div style="animation:fadeUp .6s ease">
+          <div style="font-size:12px;letter-spacing:.28em;color:#c2306b;margin-bottom:18px">НОВАЯ КОЛЛЕКЦИЯ</div>
+          <h1 style="font-family:'Playfair Display',serif;font-size:clamp(32px,6vw,52px);line-height:1.05;font-weight:600;color:#3a2230">Сияй естественно.<br/>Живи уверенно.</h1>
+          <p style="font-size:16px;line-height:1.6;color:#6b5460;margin:22px 0 30px;max-width:420px">Уход за лицом, декоративная косметика, парфюм и украшения — всё для вашей красоты в одном месте. Оригинал, забота, вкус.</p>
+          <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+            <button onClick="{{ goCatalog }}" style="background:#e14b86;color:#fff;border:none;border-radius:26px;padding:15px 34px;font-size:14px;letter-spacing:.06em;cursor:pointer">В КАТАЛОГ</button>
+            <button onClick="{{ goCalc }}" style="background:transparent;color:#9c1f52;border:none;padding:15px 8px;font-size:14px;letter-spacing:.06em;cursor:pointer;text-decoration:underline;text-underline-offset:5px">Подобрать уход →</button>
+          </div>
+          <div style="display:flex;gap:30px;margin-top:38px;flex-wrap:wrap">
+            <div><div style="font-family:'Playfair Display',serif;font-size:24px;color:#c2306b">100%</div><div style="font-size:12px;color:#a87f8b">оригинал</div></div>
+            <div><div style="font-family:'Playfair Display',serif;font-size:24px;color:#c2306b">4.9★</div><div style="font-size:12px;color:#a87f8b">средний рейтинг</div></div>
+            <div><div style="font-family:'Playfair Display',serif;font-size:24px;color:#c2306b">5000+</div><div style="font-size:12px;color:#a87f8b">клиентов</div></div>
+          </div>
+        </div>
+        <div style="height:420px;border-radius:20px;overflow:hidden;position:relative;background:#fbdbe6;box-shadow:0 24px 50px -24px rgba(180,109,124,.55)">
+          <img src="uploads/5395724464751842884.jpg" alt="Sintoam" style="width:100%;height:100%;object-fit:cover;display:block"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust bar -->
+    <section style="max-width:1240px;margin:28px auto 0;padding:0 24px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:#f3d3de;border:1px solid #f3d3de;border-radius:16px;overflow:hidden">
+        <sc-for list="{{ trust }}" as="t" hint-placeholder-count="4">
+          <div style="background:#fff;padding:22px 24px">
+            <div style="font-size:14px;font-weight:500;color:#3a2230">{{ t.title }}</div>
+            <div style="font-size:12px;color:#a87f8b;margin-top:4px">{{ t.sub }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section style="max-width:1240px;margin:64px auto 0;padding:0 24px">
+      <h2 style="font-family:'Playfair Display',serif;font-size:34px;text-align:center;color:#3a2230;font-weight:600">Категории</h2>
+      <div style="width:60px;height:2px;background:linear-gradient(90deg,#d9b45e,#c9a24b);margin:14px auto 40px"></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px">
+        <sc-for list="{{ cats }}" as="c" hint-placeholder-count="8">
+          <div onClick="{{ c.open }}" style="cursor:pointer;background:#fff;border:1px solid #f3d3de;border-radius:16px;overflow:hidden;transition:transform .2s,box-shadow .2s" style-hover="transform:translateY(-4px);box-shadow:0 16px 34px -20px rgba(180,109,124,.5)">
+            <div style="height:150px;background-color:{{ c.bg }};background-image:url({{ c.img }});background-size:cover;background-position:center"></div>
+            <div style="padding:16px 18px;text-align:center">
+              <div style="font-size:15px;color:#3a2230;font-weight:500">{{ c.name }}</div>
+              <div style="font-size:12px;color:#c2306b;margin-top:6px;letter-spacing:.04em">СМОТРЕТЬ →</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- Best sellers -->
+    <section style="max-width:1240px;margin:64px auto 0;padding:0 24px">
+      <h2 style="font-family:'Playfair Display',serif;font-size:34px;text-align:center;color:#3a2230;font-weight:600">Хиты продаж</h2>
+      <div style="width:60px;height:2px;background:linear-gradient(90deg,#d9b45e,#c9a24b);margin:14px auto 40px"></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px">
+        <sc-for list="{{ bestSellers }}" as="p" hint-placeholder-count="4">
+          <div style="background:#fff;border:1px solid #f3d3de;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
+            <div onClick="{{ p.open }}" style="cursor:pointer;position:relative;height:210px;background-color:{{ p.bg }};background-image:url({{ p.img }});background-size:cover;background-position:center">
+              <sc-if value="{{ p.badge }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:12px;left:12px;background:#e14b86;color:#fff;font-size:10px;letter-spacing:.08em;padding:4px 9px;border-radius:12px">{{ p.badge }}</span></sc-if>
+              
+            </div>
+            <div style="padding:16px 18px;display:flex;flex-direction:column;flex:1">
+              <div style="font-size:11px;color:#cf9aad;letter-spacing:.05em">{{ p.catName }}</div>
+              <div onClick="{{ p.open }}" style="cursor:pointer;font-size:15px;color:#3a2230;margin:5px 0 8px;font-weight:500">{{ p.name }}</div>
+              <div style="font-size:12px;color:#d8a800">{{ p.stars }} <span style="color:#a87f8b">({{ p.cnt }})</span></div>
+              <div style="margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:10px">
+                <span style="font-family:'Playfair Display',serif;font-size:19px;color:#3a2230">{{ p.pricefmt }}</span>
+                <sc-if value="{{ p.old }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#cf9aad;text-decoration:line-through">{{ p.oldfmt }}</span></sc-if>
+                <button onClick="{{ p.add }}" style="margin-left:auto;background:#fddbe6;color:#c2306b;border:none;border-radius:20px;padding:9px 16px;font-size:13px;cursor:pointer" style-hover="background:#e14b86;color:#fff">В корзину</button>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- Why us -->
+    <section style="background:#fff;border-top:1px solid #f3d3de;border-bottom:1px solid #f3d3de;margin-top:72px;padding:64px 0">
+      <div style="max-width:1240px;margin:0 auto;padding:0 24px">
+        <h2 style="font-family:'Playfair Display',serif;font-size:34px;text-align:center;color:#3a2230;font-weight:600">Почему Sintoam</h2>
+        <div style="width:60px;height:2px;background:linear-gradient(90deg,#d9b45e,#c9a24b);margin:14px auto 44px"></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px">
+          <sc-for list="{{ why }}" as="w" hint-placeholder-count="6">
+            <div style="border:1px solid #f3d3de;border-radius:16px;padding:28px 26px;background:#fff6f9">
+              <div style="font-family:'Playfair Display',serif;font-size:22px;color:#e14b86;margin-bottom:12px">{{ w.no }}</div>
+              <div style="font-size:17px;color:#3a2230;font-weight:500;margin-bottom:8px">{{ w.title }}</div>
+              <div style="font-size:14px;line-height:1.6;color:#6b5460">{{ w.text }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <!-- Store strip -->
+    <section style="max-width:1240px;margin:72px auto 0;padding:0 24px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:stretch">
+        <div style="border-radius:20px;overflow:hidden;min-height:300px;background-color:#fbdbe6;background-image:url(uploads/5395724464751842874.jpg);background-size:cover;background-position:center"></div>
+        <div style="display:flex;flex-direction:column;justify-content:center;background:#fff;border:1px solid #f3d3de;border-radius:20px;padding:36px">
+          <div style="font-size:12px;letter-spacing:.24em;color:#c2306b;margin-bottom:12px">ОФЛАЙН-МАГАЗИН</div>
+          <h2 style="font-family:'Playfair Display',serif;font-size:30px;color:#3a2230;font-weight:600;line-height:1.15">Приходите к нам в гости</h2>
+          <p style="font-size:15px;line-height:1.65;color:#6b5460;margin:16px 0 22px">Уютный бутик с фотозоной, ежедневно 10:00–21:00. Косметика, парфюм, украшения, сумки и обувь — всё можно примерить и выбрать на месте.</p>
+          <button onClick="{{ goContacts }}" style="align-self:flex-start;background:#e14b86;color:#fff;border:none;border-radius:24px;padding:13px 30px;font-size:14px;cursor:pointer">Как добраться →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section style="max-width:1240px;margin:64px auto;padding:0 24px">
+      <div style="background:linear-gradient(120deg,#e14b86,#c2306b);border-radius:24px;padding:54px;text-align:center;color:#fff">
+        <h2 style="font-family:'Playfair Display',serif;font-size:32px;font-weight:600">Не знаете, с чего начать?</h2>
+        <p style="margin:14px auto 26px;max-width:480px;font-size:16px;opacity:.92">Пройдите короткий подбор — соберём уход под ваш тип кожи и бюджет за минуту.</p>
+        <button onClick="{{ goCalc }}" style="background:#fff;color:#c2306b;border:none;border-radius:26px;padding:15px 38px;font-size:14px;letter-spacing:.06em;cursor:pointer">ПОДОБРАТЬ УХОД</button>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+  <!-- ================= CATALOG ================= -->
+  <sc-if value="{{ v.catalog }}" hint-placeholder-val="{{ false }}">
+  <section style="max-width:1240px;margin:0 auto;padding:36px 24px;animation:fadeIn .3s ease">
+    <h1 style="font-family:'Playfair Display',serif;font-size:36px;color:#3a2230;font-weight:600">Каталог</h1>
+    <p style="color:#a87f8b;margin-top:6px">{{ catalogCount }} товаров</p>
+    <div style="display:flex;flex-wrap:wrap;gap:32px;margin-top:28px;align-items:start">
+      <aside style="flex:1 1 210px;max-width:260px;background:#fff;border:1px solid #f3d3de;border-radius:16px;padding:20px;position:sticky;top:100px">
+        <div style="font-size:13px;letter-spacing:.05em;color:#cf9aad;margin-bottom:12px">КАТЕГОРИИ</div>
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <sc-for list="{{ filterCats }}" as="fc" hint-placeholder-count="9">
+            <div onClick="{{ fc.select }}" style="cursor:pointer;padding:9px 12px;border-radius:10px;font-size:14px;background:{{ fc.bg }};color:{{ fc.color }};display:flex;justify-content:space-between">
+              <span>{{ fc.name }}</span><span style="opacity:.6;font-size:12px">{{ fc.count }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="font-size:13px;letter-spacing:.05em;color:#cf9aad;margin:22px 0 12px">СОРТИРОВКА</div>
+        <select value="{{ sort }}" onChange="{{ onSort }}" style="width:100%;border:1px solid #edbccd;border-radius:10px;padding:9px 10px;font-size:14px;background:#fff;color:#2a1922;outline:none">
+          <option value="pop">Популярные</option>
+          <option value="cheap">Сначала дешевле</option>
+          <option value="exp">Сначала дороже</option>
+          <option value="rating">По рейтингу</option>
+        </select>
+      </aside>
+      <div style="flex:3 1 300px;min-width:0">
+        <sc-if value="{{ hasResults }}" hint-placeholder-val="{{ true }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:22px">
+          <sc-for list="{{ products }}" as="p" hint-placeholder-count="9">
+            <div style="background:#fff;border:1px solid #f3d3de;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
+              <div onClick="{{ p.open }}" style="cursor:pointer;position:relative;height:200px;background-color:{{ p.bg }};background-image:url({{ p.img }});background-size:cover;background-position:center">
+                <sc-if value="{{ p.badge }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:12px;left:12px;background:#e14b86;color:#fff;font-size:10px;letter-spacing:.08em;padding:4px 9px;border-radius:12px">{{ p.badge }}</span></sc-if>
+                
+              </div>
+              <div style="padding:15px 17px;display:flex;flex-direction:column;flex:1">
+                <div style="font-size:11px;color:#cf9aad;letter-spacing:.05em">{{ p.catName }}</div>
+                <div onClick="{{ p.open }}" style="cursor:pointer;font-size:15px;color:#3a2230;margin:5px 0 7px;font-weight:500">{{ p.name }}</div>
+                <div style="font-size:12px;color:#d8a800">{{ p.stars }} <span style="color:#a87f8b">({{ p.cnt }})</span></div>
+                <div style="margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:9px">
+                  <span style="font-family:'Playfair Display',serif;font-size:18px;color:#3a2230">{{ p.pricefmt }}</span>
+                  <button onClick="{{ p.add }}" style="margin-left:auto;background:#fddbe6;color:#c2306b;border:none;border-radius:20px;padding:8px 15px;font-size:13px;cursor:pointer" style-hover="background:#e14b86;color:#fff">В корзину</button>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        </sc-if>
+        <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#fff;border:1px dashed #edbccd;border-radius:16px;padding:60px;text-align:center;color:#a87f8b">Ничего не найдено. Попробуйте другой запрос или категорию.</div>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- ================= PRODUCT ================= -->
+  <sc-if value="{{ v.product }}" hint-placeholder-val="{{ false }}">
+  <section style="max-width:1140px;margin:0 auto;padding:36px 24px;animation:fadeIn .3s ease">
+    <div onClick="{{ goCatalog }}" style="cursor:pointer;font-size:13px;color:#c2306b;margin-bottom:20px">← Назад в каталог</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:44px;align-items:start">
+      <div style="height:460px;border-radius:20px;background-color:{{ cur.bg }};background-image:url({{ cur.img }});background-size:cover;background-position:center;overflow:hidden;position:relative">
+        <sc-if value="{{ cur.badge }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;z-index:2;top:16px;left:16px;background:#e14b86;color:#fff;font-size:11px;letter-spacing:.08em;padding:5px 12px;border-radius:14px">{{ cur.badge }}</span></sc-if>
+        
+      </div>
+      <div>
+        <div style="font-size:12px;color:#cf9aad;letter-spacing:.06em">{{ cur.catName }}</div>
+        <h1 style="font-family:'Playfair Display',serif;font-size:34px;color:#3a2230;margin:8px 0 12px;font-weight:600">{{ cur.name }}</h1>
+        <div style="font-size:13px;color:#d8a800;margin-bottom:18px">{{ cur.stars }} <span style="color:#a87f8b">{{ cur.cnt }} отзывов</span></div>
+        <p style="font-size:15px;line-height:1.7;color:#6b5460">{{ cur.desc }}</p>
+        <div style="display:flex;align-items:center;gap:14px;margin:26px 0">
+          <span style="font-family:'Playfair Display',serif;font-size:30px;color:#3a2230">{{ cur.pricefmt }}</span>
+          <sc-if value="{{ cur.old }}" hint-placeholder-val="{{ false }}"><span style="font-size:17px;color:#cf9aad;text-decoration:line-through">{{ cur.oldfmt }}</span></sc-if>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button onClick="{{ cur.add }}" style="background:#e14b86;color:#fff;border:none;border-radius:26px;padding:15px 34px;font-size:14px;letter-spacing:.05em;cursor:pointer">Добавить в корзину</button>
+          <button onClick="{{ cur.buyNow }}" style="background:#fff;color:#c2306b;border:1px solid #edbccd;border-radius:26px;padding:15px 30px;font-size:14px;cursor:pointer">Купить сейчас</button>
+        </div>
+        <div style="margin-top:30px;border-top:1px solid #f3d3de;padding-top:20px;display:flex;flex-direction:column;gap:10px;font-size:14px;color:#6b5460">
+          <div>✔ Оригинальная продукция с гарантией</div>
+          <div>✔ Доставка по РФ · бесплатно от 5 000 ₽</div>
+          <div>✔ Возврат в течение 30 дней</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- ================= CALCULATOR ================= -->
+  <sc-if value="{{ v.calc }}" hint-placeholder-val="{{ false }}">
+  <section style="max-width:960px;margin:0 auto;padding:36px 24px;animation:fadeIn .3s ease">
+    <h1 style="font-family:'Playfair Display',serif;font-size:36px;color:#3a2230;text-align:center;font-weight:600">Калькулятор</h1>
+    <div style="display:flex;justify-content:center;gap:8px;margin:24px 0 30px">
+      <button onClick="{{ calcTabRoutine }}" style="border:1px solid #edbccd;background:{{ calc.tabR.bg }};color:{{ calc.tabR.color }};border-radius:24px;padding:11px 22px;font-size:14px;cursor:pointer">Подбор ухода</button>
+      <button onClick="{{ calcTabOrder }}" style="border:1px solid #edbccd;background:{{ calc.tabO.bg }};color:{{ calc.tabO.color }};border-radius:24px;padding:11px 22px;font-size:14px;cursor:pointer">Расчёт заказа</button>
+    </div>
+
+    <sc-if value="{{ calc.routine }}" hint-placeholder-val="{{ true }}">
+    <div style="background:#fff;border:1px solid #f3d3de;border-radius:20px;padding:32px">
+      <div style="font-size:14px;color:#cf9aad;letter-spacing:.05em;margin-bottom:12px">1. ТИП КОЖИ</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px">
+        <sc-for list="{{ skinTypes }}" as="s" hint-placeholder-count="5">
+          <button onClick="{{ s.select }}" style="border:1px solid #edbccd;background:{{ s.bg }};color:{{ s.color }};border-radius:22px;padding:10px 20px;font-size:14px;cursor:pointer">{{ s.name }}</button>
+        </sc-for>
+      </div>
+      <div style="font-size:14px;color:#cf9aad;letter-spacing:.05em;margin-bottom:12px">2. БЮДЖЕТ · <b style="color:#3a2230">{{ budgetfmt }}</b></div>
+      <input type="range" min="1500" max="20000" step="500" value="{{ budget }}" onInput="{{ onBudget }}" style="width:100%;accent-color:#e14b86;margin-bottom:26px"/>
+      <button onClick="{{ buildRoutine }}" style="background:#e14b86;color:#fff;border:none;border-radius:24px;padding:13px 32px;font-size:14px;cursor:pointer">Подобрать набор</button>
+
+      <sc-if value="{{ hasRoutine }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:30px;border-top:1px solid #f3d3de;padding-top:24px">
+        <div style="font-size:18px;color:#3a2230;font-family:'Playfair Display',serif;margin-bottom:16px">Ваш набор ухода</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ routineItems }}" as="r" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:14px;padding:12px;border:1px solid #f3d3de;border-radius:12px">
+              <div style="width:52px;height:52px;border-radius:10px;background-color:{{ r.bg }};background-image:url({{ r.img }});background-size:cover;background-position:center;flex:none;overflow:hidden"></div>
+              <div style="flex:1"><div style="font-size:14px;color:#3a2230">{{ r.name }}</div><div style="font-size:12px;color:#cf9aad">{{ r.catName }}</div></div>
+              <div style="font-family:'Playfair Display',serif;color:#3a2230">{{ r.pricefmt }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;background:#faedf0;border-radius:14px;padding:18px 22px">
+          <div>
+            <div style="font-size:13px;color:#a87f8b;text-decoration:line-through">{{ routineFullfmt }}</div>
+            <div style="font-size:22px;font-family:'Playfair Display',serif;color:#c2306b">{{ routineTotalfmt }} <span style="font-size:13px;color:#9c1f52">−10% набор</span></div>
+          </div>
+          <button onClick="{{ addRoutineToCart }}" style="background:#e14b86;color:#fff;border:none;border-radius:22px;padding:12px 26px;font-size:14px;cursor:pointer">Добавить всё в корзину</button>
+        </div>
+      </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ calc.order }}" hint-placeholder-val="{{ false }}">
+    <div style="background:#fff;border:1px solid #f3d3de;border-radius:20px;padding:32px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+        <label style="font-size:13px;color:#6b5460">Сумма покупки, ₽
+          <input type="number" value="{{ oc.amount }}" onInput="{{ onOcAmount }}" style="display:block;width:100%;margin-top:6px;border:1px solid #edbccd;border-radius:10px;padding:11px;font-size:15px;outline:none;color:#2a1922"/>
+        </label>
+        <label style="font-size:13px;color:#6b5460">Промокод
+          <input value="{{ oc.promo }}" onInput="{{ onOcPromo }}" placeholder="напр. SINTOAM10" style="display:block;width:100%;margin-top:6px;border:1px solid #edbccd;border-radius:10px;padding:11px;font-size:15px;outline:none;color:#2a1922;text-transform:uppercase"/>
+        </label>
+      </div>
+      <label style="display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14px;color:#6b5460;cursor:pointer">
+        <input type="checkbox" checked="{{ oc.useBonus }}" onChange="{{ onOcBonus }}" style="accent-color:#e14b86;width:17px;height:17px"/> Списать бонусы ({{ bonusBalancefmt }} доступно)
+      </label>
+      <div style="margin-top:24px;border-top:1px solid #f3d3de;padding-top:20px;display:flex;flex-direction:column;gap:10px;font-size:15px">
+        <div style="display:flex;justify-content:space-between;color:#6b5460"><span>Сумма</span><span>{{ oc.subfmt }}</span></div>
+        <div style="display:flex;justify-content:space-between;color:#9c1f52"><span>Скидка по промокоду {{ oc.promoLabel }}</span><span>−{{ oc.discountfmt }}</span></div>
+        <div style="display:flex;justify-content:space-between;color:#9c1f52"><span>Списано бонусов</span><span>−{{ oc.bonusUsedfmt }}</span></div>
+        <div style="display:flex;justify-content:space-between;color:#6b5460"><span>Доставка</span><span>{{ oc.shipfmt }}</span></div>
+        <div style="display:flex;justify-content:space-between;font-family:'Playfair Display',serif;font-size:24px;color:#3a2230;border-top:1px dashed #edbccd;padding-top:12px;margin-top:4px"><span>Итого</span><span>{{ oc.totalfmt }}</span></div>
+        <div style="font-size:13px;color:#c2306b">+ начислим {{ oc.cashbackfmt }} бонусов за заказ</div>
+      </div>
+    </div>
+    </sc-if>
+  </section>
+  </sc-if>
+
+  <!-- ================= REVIEWS ================= -->
+  <sc-if value="{{ v.reviews }}" hint-placeholder-val="{{ false }}">
+  <section style="max-width:1040px;margin:0 auto;padding:36px 24px;animation:fadeIn .3s ease">
+    <h1 style="font-family:'Playfair Display',serif;font-size:36px;color:#3a2230;text-align:center;font-weight:600">Отзывы клиентов</h1>
+    <div style="text-align:center;color:#d8a800;font-size:18px;margin-top:10px">★★★★★ <span style="color:#a87f8b;font-size:15px">4.9 из 5 · {{ reviewsTotal }} отзывов</span></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:34px">
+      <sc-for list="{{ reviews }}" as="r" hint-placeholder-count="6">
+        <div style="background:#fff;border:1px solid #f3d3de;border-radius:16px;padding:24px">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+            <div style="width:44px;height:44px;border-radius:50%;background:#fbc8da;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;color:#c2306b">{{ r.initial }}</div>
+            <div><div style="font-size:15px;color:#3a2230">{{ r.name }}</div><div style="font-size:12px;color:#cf9aad">{{ r.date }}</div></div>
+            <div style="margin-left:auto;color:#d8a800;font-size:13px">{{ r.stars }}</div>
+          </div>
+          <p style="font-size:14px;line-height:1.65;color:#6b5460">{{ r.text }}</p>
+          <div style="font-size:12px;color:#cf9aad;margin-top:12px">Покупка: {{ r.product }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- ================= ABOUT ================= -->
+  <sc-if value="{{ v.about }}" hint-placeholder-val="{{ false }}">
+  <section style="animation:fadeIn .3s ease">
+    <div style="max-width:900px;margin:0 auto;padding:44px 24px;text-align:center">
+      <h1 style="font-family:'Playfair Display',serif;font-size:40px;color:#3a2230;font-weight:600">О магазине Sintoam</h1>
+      <p style="font-size:17px;line-height:1.8;color:#6b5460;margin-top:20px">Sintoam — это бутик красоты и стиля. Мы собрали уход за лицом, декоративную и уходовую косметику, парфюм, а также украшения, часы, сумки и обувь — всё оригинальное, отобранное вручную. Наша миссия — сделать качественную красоту доступной и приятной каждый день.</p>
+    </div>
+    <div style="background:#fff;border-top:1px solid #f3d3de;border-bottom:1px solid #f3d3de;padding:56px 0">
+      <div style="max-width:1140px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px">
+        <sc-for list="{{ why }}" as="w" hint-placeholder-count="6">
+          <div style="border:1px solid #f3d3de;border-radius:16px;padding:28px;background:#fff6f9">
+            <div style="font-family:'Playfair Display',serif;font-size:22px;color:#e14b86;margin-bottom:12px">{{ w.no }}</div>
+            <div style="font-size:17px;color:#3a2230;font-weight:500;margin-bottom:8px">{{ w.title }}</div>
+            <div style="font-size:14px;line-height:1.6;color:#6b5460">{{ w.text }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="max-width:1140px;margin:56px auto;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;text-align:center">
+      <div><div style="font-family:'Playfair Display',serif;font-size:40px;color:#c2306b">5000+</div><div style="color:#a87f8b">довольных клиентов</div></div>
+      <div><div style="font-family:'Playfair Display',serif;font-size:40px;color:#c2306b">100%</div><div style="color:#a87f8b">оригинал</div></div>
+      <div><div style="font-family:'Playfair Display',serif;font-size:40px;color:#c2306b">4.9★</div><div style="color:#a87f8b">средняя оценка</div></div>
+      <div><div style="font-family:'Playfair Display',serif;font-size:40px;color:#c2306b">30 дней</div><div style="color:#a87f8b">на возврат</div></div>
+    </div>
+    <div style="max-width:1240px;margin:0 auto 64px;padding:0 24px">
+      <h2 style="font-family:'Playfair Display',serif;font-size:30px;text-align:center;color:#3a2230;font-weight:600">Наш магазин</h2>
+      <div style="width:60px;height:2px;background:linear-gradient(90deg,#d9b45e,#c9a24b);margin:14px auto 34px"></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+        <sc-for list="{{ storePhotos }}" as="sp" hint-placeholder-count="6">
+          <div style="position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background-color:#fbdbe6;background-image:url({{ sp.img }});background-size:cover;background-position:center">
+            
+            <div style="position:absolute;left:0;right:0;bottom:0;padding:22px 16px 12px;background:linear-gradient(transparent,rgba(44,34,38,.7));color:#fff;font-size:13px;letter-spacing:.03em">{{ sp.cap }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- ================= CONTACTS ================= -->
+  <sc-if value="{{ v.contacts }}" hint-placeholder-val="{{ false }}">
+  <section style="max-width:1000px;margin:0 auto;padding:36px 24px;animation:fadeIn .3s ease">
+    <h1 style="font-family:'Playfair Display',serif;font-size:36px;color:#3a2230;text-align:center;font-weight:600">Контакты и заявка</h1>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;margin-top:30px;align-items:start">
+      <div style="background:#fff;border:1px solid #f3d3de;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px">
+        <div><div style="font-size:12px;color:#cf9aad;letter-spacing:.05em">ТЕЛЕФОН</div><div style="font-size:16px;color:#3a2230">+7 (900) 000-00-00</div></div>
+        <div><div style="font-size:12px;color:#cf9aad;letter-spacing:.05em">EMAIL</div><div style="font-size:16px;color:#3a2230">hello@sintoam.ru</div></div>
+        <div><div style="font-size:12px;color:#cf9aad;letter-spacing:.05em">TELEGRAM</div><div style="font-size:16px;color:#3a2230">@sintoam</div></div>
+        <div><div style="font-size:12px;color:#cf9aad;letter-spacing:.05em">АДРЕС</div><div style="font-size:16px;color:#3a2230">г. Москва, ул. Красоты, 1</div></div>
+        <div><div style="font-size:12px;color:#cf9aad;letter-spacing:.05em">РЕЖИМ</div><div style="font-size:16px;color:#3a2230">Ежедневно 10:00–21:00</div></div>
+      </div>
+      <div style="background:#fff;border:1px solid #f3d3de;border-radius:16px;padding:28px">
+        <div style="font-size:18px;color:#3a2230;font-family:'Playfair Display',serif;margin-bottom:16px">Оставить заявку</div>
+        <sc-if value="{{ leadSent }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#eef6ec;border:1px solid #cfe4c8;border-radius:12px;padding:20px;color:#4a7a3f;font-size:15px">Спасибо! Заявка отправлена — мы свяжемся с вами в ближайшее время.</div>
+        </sc-if>
+        <sc-if value="{{ leadForm }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <input value="{{ lead.name }}" onInput="{{ onLeadName }}" placeholder="Ваше имя" style="border:1px solid #edbccd;border-radius:10px;padding:12px;font-size:15px;outline:none;color:#2a1922"/>
+          <input value="{{ lead.phone }}" onInput="{{ onLeadPhone }}" placeholder="Телефон" style="border:1px solid #edbccd;border-radius:10px;padding:12px;font-size:15px;outline:none;color:#2a1922"/>
+          <textarea value="{{ lead.msg }}" onInput="{{ onLeadMsg }}" placeholder="Сообщение (необязательно)" rows="3" style="border:1px solid #edbccd;border-radius:10px;padding:12px;font-size:15px;outline:none;color:#2a1922;resize:vertical"></textarea>
+          <button onClick="{{ sendLead }}" style="background:#e14b86;color:#fff;border:none;border-radius:24px;padding:13px;font-size:14px;cursor:pointer">Отправить заявку</button>
+          <div style="font-size:12px;color:#cf9aad">Заявка попадёт в админ-панель, а после подключения — в Telegram-канал магазина.</div>
+        </div>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- ================= ACCOUNT ================= -->
+  <sc-if value="{{ v.account }}" hint-placeholder-val="{{ false }}">
+  <section style="max-width:460px;margin:0 auto;padding:52px 24px;animation:fadeIn .3s ease">
+    <sc-if value="{{ acc.menu }}" hint-placeholder-val="{{ true }}">
+    <div style="background:#fff;border:1px solid #f3d3de;border-radius:20px;padding:34px;text-align:center">
+      <h1 style="font-family:'Playfair Display',serif;font-size:28px;color:#3a2230;font-weight:600">Аккаунт</h1>
+      <p style="color:#a87f8b;margin:12px 0 26px;font-size:14px">Войдите как клиент или управляющий магазином.</p>
+      <button onClick="{{ accClientLogin }}" style="width:100%;background:#e14b86;color:#fff;border:none;border-radius:24px;padding:13px;font-size:14px;cursor:pointer;margin-bottom:12px">Войти как клиент</button>
+      <button onClick="{{ accAdminLogin }}" style="width:100%;background:#2a1922;color:#fff;border:none;border-radius:24px;padding:13px;font-size:14px;cursor:pointer;letter-spacing:.05em">АДМИН · вход управляющего</button>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ acc.client }}" hint-placeholder-val="{{ false }}">
+    <div style="background:#fff;border:1px solid #f3d3de;border-radius:20px;padding:34px">
+      <div onClick="{{ accBack }}" style="cursor:pointer;font-size:13px;color:#c2306b;margin-bottom:16px">← Назад</div>
+      <h1 style="font-family:'Playfair Display',serif;font-size:26px;color:#3a2230;font-weight:600">Вход клиента</h1>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:20px">
+        <input placeholder="Email или телефон" style="border:1px solid #edbccd;border-radius:10px;padding:12px;font-size:15px;outline:none;color:#2a1922"/>
+        <input type="password" placeholder="Пароль" style="border:1px solid #edbccd;border-radius:10px;padding:12px;font-size:15px;outline:none;color:#2a1922"/>
+        <button onClick="{{ goHome }}" style="background:#e14b86;color:#fff;border:none;border-radius:24px;padding:13px;font-size:14px;cursor:pointer">Войти</button>
+        <div style="font-size:12px;color:#cf9aad;text-align:center">Демо-вход. Здесь появится история заказов и бонусы.</div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ acc.admin }}" hint-placeholder-val="{{ false }}">
+    <div style="background:#fff;border:1px solid #f3d3de;border-radius:20px;padding:34px">
+      <div onClick="{{ accBack }}" style="cursor:pointer;font-size:13px;color:#c2306b;margin-bottom:16px">← Назад</div>
+      <div style="display:inline-block;background:#2a1922;color:#fff;font-size:11px;letter-spacing:.1em;padding:4px 10px;border-radius:12px;margin-bottom:14px">ПУЛЬТ УПРАВЛЕНИЯ</div>
+      <h1 style="font-family:'Playfair Display',serif;font-size:26px;color:#3a2230;font-weight:600">Вход управляющего</h1>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:20px">
+        <input value="{{ adminEmail }}" onInput="{{ onAdminEmail }}" placeholder="Логин / e-mail" style="border:1px solid #edbccd;border-radius:10px;padding:12px;font-size:15px;outline:none;color:#2a1922"/>
+        <input type="password" value="{{ adminPass }}" onInput="{{ onAdminPass }}" onKeyDown="{{ onAdminKey }}" placeholder="Пароль" style="border:1px solid #edbccd;border-radius:10px;padding:12px;font-size:15px;outline:none;color:#2a1922"/>
+        <sc-if value="{{ adminError }}" hint-placeholder-val="{{ false }}"><div style="color:#c0392b;font-size:13px">{{ adminError }}</div></sc-if>
+        <button onClick="{{ doAdminLogin }}" style="background:#2a1922;color:#fff;border:none;border-radius:24px;padding:13px;font-size:14px;cursor:pointer;letter-spacing:.05em">ВОЙТИ В АДМИНКУ</button>
+      </div>
+    </div>
+    </sc-if>
+  </section>
+  </sc-if>
+
+  <!-- ================= ADMIN ================= -->
+  <sc-if value="{{ v.admin }}" hint-placeholder-val="{{ false }}">
+  <section style="background:#211a1d;min-height:calc(100vh - 120px);animation:fadeIn .3s ease">
+    <div style="max-width:1240px;margin:0 auto;padding:26px 24px">
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <div style="font-family:'Playfair Display',serif;font-size:22px;color:#fff">Sintoam · Пульт управления</div>
+        <div style="color:#9c8a8f;font-size:13px">Управляющий: Achmurzaeva</div>
+        <button onClick="{{ adminLogout }}" style="margin-left:auto;background:#3a2e32;color:#f0d9de;border:none;border-radius:20px;padding:9px 18px;font-size:13px;cursor:pointer">Выйти</button>
+      </div>
+      <!-- Tabs -->
+      <div style="display:flex;gap:6px;margin-top:22px;flex-wrap:wrap;border-bottom:1px solid #3a2e32;padding-bottom:0">
+        <sc-for list="{{ adminTabs }}" as="t" hint-placeholder-count="4">
+          <button onClick="{{ t.select }}" style="border:none;background:{{ t.bg }};color:{{ t.color }};border-radius:12px 12px 0 0;padding:12px 22px;font-size:14px;cursor:pointer">{{ t.name }} <sc-if value="{{ t.badge }}" hint-placeholder-val="{{ false }}"><span style="background:#e14b86;color:#fff;border-radius:10px;padding:1px 7px;font-size:11px;margin-left:4px">{{ t.badgeN }}</span></sc-if></button>
+        </sc-for>
+      </div>
+
+      <!-- Tab: catalog -->
+      <sc-if value="{{ atab.catalog }}" hint-placeholder-val="{{ true }}">
+      <div style="background:#2a2124;border-radius:0 14px 14px 14px;padding:24px">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap">
+          <div style="color:#fff;font-size:18px">Каталог товаров · {{ adminCount }}</div>
+          <button onClick="{{ adminNew }}" style="margin-left:auto;background:#e14b86;color:#fff;border:none;border-radius:20px;padding:10px 20px;font-size:14px;cursor:pointer">+ Новый товар</button>
+        </div>
+        <div style="overflow-x:auto">
+          <div style="min-width:760px">
+            <div style="display:grid;grid-template-columns:56px 2fr 1.2fr 1fr 1fr 130px;gap:12px;padding:0 8px 10px;color:#9c8a8f;font-size:12px;letter-spacing:.05em;border-bottom:1px solid #3a2e32">
+              <div>ФОТО</div><div>НАЗВАНИЕ</div><div>КАТЕГОРИЯ</div><div>ЦЕНА</div><div>СТАРАЯ</div><div>ДЕЙСТВИЯ</div>
+            </div>
+            <sc-for list="{{ adminProducts }}" as="p" hint-placeholder-count="6">
+              <div style="display:grid;grid-template-columns:56px 2fr 1.2fr 1fr 1fr 130px;gap:12px;align-items:center;padding:10px 8px;border-bottom:1px solid #332a2d">
+                <div style="width:40px;height:40px;border-radius:8px;background-color:{{ p.bg }};background-image:url({{ p.img }});background-size:cover;background-position:center;overflow:hidden"></div>
+                <div style="color:#f2e6e9;font-size:14px">{{ p.name }} <sc-if value="{{ p.badge }}" hint-placeholder-val="{{ false }}"><span style="color:#e14b86;font-size:11px">· {{ p.badge }}</span></sc-if></div>
+                <div style="color:#b8a6ab;font-size:13px">{{ p.catName }}</div>
+                <div style="color:#f2e6e9;font-size:14px">{{ p.pricefmt }}</div>
+                <div style="color:#a87f8b;font-size:13px">{{ p.oldfmt }}</div>
+                <div style="display:flex;gap:8px">
+                  <button onClick="{{ p.edit }}" style="background:#3a2e32;color:#f0d9de;border:none;border-radius:8px;padding:7px 12px;font-size:12px;cursor:pointer">Изм.</button>
+                  <button onClick="{{ p.del }}" style="background:#4a2529;color:#f0b8bf;border:none;border-radius:8px;padding:7px 12px;font-size:12px;cursor:pointer">Удал.</button>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- Tab: orders -->
+      <sc-if value="{{ atab.orders }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#2a2124;border-radius:0 14px 14px 14px;padding:24px">
+        <div style="color:#fff;font-size:18px;margin-bottom:18px">Заявки и заказы · {{ ordersCount }}</div>
+        <sc-if value="{{ hasOrders }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <sc-for list="{{ adminOrders }}" as="o" hint-placeholder-count="3">
+            <div style="background:#332a2d;border-radius:12px;padding:18px">
+              <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+                <span style="color:#fff;font-size:15px">{{ o.title }}</span>
+                <span style="color:#9c8a8f;font-size:12px">{{ o.date }}</span>
+                <span style="background:{{ o.statusBg }};color:{{ o.statusColor }};border-radius:12px;padding:3px 12px;font-size:12px">{{ o.status }}</span>
+                <span style="margin-left:auto;color:#e14b86;font-family:'Playfair Display',serif;font-size:18px">{{ o.totalfmt }}</span>
+              </div>
+              <div style="color:#b8a6ab;font-size:13px;margin-top:8px">{{ o.contact }}</div>
+              <div style="color:#a87f8b;font-size:13px;margin-top:4px">{{ o.items }}</div>
+              <div style="display:flex;gap:8px;margin-top:12px">
+                <button onClick="{{ o.markDone }}" style="background:#2f4a2c;color:#c8e4c0;border:none;border-radius:8px;padding:7px 14px;font-size:12px;cursor:pointer">Выполнен</button>
+                <button onClick="{{ o.del }}" style="background:#4a2529;color:#f0b8bf;border:none;border-radius:8px;padding:7px 14px;font-size:12px;cursor:pointer">Удалить</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        </sc-if>
+        <sc-if value="{{ noOrders }}" hint-placeholder-val="{{ true }}"><div style="color:#a87f8b;padding:30px;text-align:center;border:1px dashed #3a2e32;border-radius:12px">Пока нет заявок. Они появятся здесь после оформления заказа или отправки формы.</div></sc-if>
+      </div>
+      </sc-if>
+
+      <!-- Tab: promo -->
+      <sc-if value="{{ atab.promo }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#2a2124;border-radius:0 14px 14px 14px;padding:24px">
+        <div style="color:#fff;font-size:18px;margin-bottom:18px">Скидки, промокоды, бонусы</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+          <div>
+            <div style="color:#b8a6ab;font-size:13px;letter-spacing:.05em;margin-bottom:10px">ПРОМОКОДЫ</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <sc-for list="{{ adminPromos }}" as="d" hint-placeholder-count="2">
+                <div style="display:flex;align-items:center;gap:10px;background:#332a2d;border-radius:10px;padding:12px 14px">
+                  <span style="color:#fff;font-family:monospace;font-size:14px">{{ d.code }}</span>
+                  <span style="color:#e14b86;font-size:14px">−{{ d.percent }}%</span>
+                  <button onClick="{{ d.toggle }}" style="margin-left:auto;background:{{ d.tBg }};color:{{ d.tColor }};border:none;border-radius:14px;padding:5px 12px;font-size:12px;cursor:pointer">{{ d.tLabel }}</button>
+                  <button onClick="{{ d.del }}" style="background:#4a2529;color:#f0b8bf;border:none;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer">✕</button>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px">
+              <input value="{{ np.code }}" onInput="{{ onNpCode }}" placeholder="КОД" style="flex:1;background:#211a1d;border:1px solid #3a2e32;border-radius:10px;padding:10px;color:#fff;font-size:14px;outline:none;text-transform:uppercase"/>
+              <input type="number" value="{{ np.percent }}" onInput="{{ onNpPercent }}" placeholder="%" style="width:80px;background:#211a1d;border:1px solid #3a2e32;border-radius:10px;padding:10px;color:#fff;font-size:14px;outline:none"/>
+              <button onClick="{{ addPromo }}" style="background:#e14b86;color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:14px;cursor:pointer">+</button>
+            </div>
+          </div>
+          <div>
+            <div style="color:#b8a6ab;font-size:13px;letter-spacing:.05em;margin-bottom:10px">БОНУСНАЯ ПРОГРАММА</div>
+            <div style="background:#332a2d;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px">
+              <label style="color:#b8a6ab;font-size:13px">Кэшбэк с заказа, %
+                <input type="number" value="{{ setCashback }}" onInput="{{ onCashback }}" style="display:block;width:100%;margin-top:6px;background:#211a1d;border:1px solid #3a2e32;border-radius:10px;padding:10px;color:#fff;font-size:14px;outline:none"/>
+              </label>
+              <label style="color:#b8a6ab;font-size:13px">Бесплатная доставка от, ₽
+                <input type="number" value="{{ setFreeShip }}" onInput="{{ onFreeShip }}" style="display:block;width:100%;margin-top:6px;background:#211a1d;border:1px solid #3a2e32;border-radius:10px;padding:10px;color:#fff;font-size:14px;outline:none"/>
+              </label>
+              <label style="color:#b8a6ab;font-size:13px">Стоимость доставки, ₽
+                <input type="number" value="{{ setShipCost }}" onInput="{{ onShipCost }}" style="display:block;width:100%;margin-top:6px;background:#211a1d;border:1px solid #3a2e32;border-radius:10px;padding:10px;color:#fff;font-size:14px;outline:none"/>
+              </label>
+              <button onClick="{{ saveSettings }}" style="background:#e14b86;color:#fff;border:none;border-radius:20px;padding:11px;font-size:14px;cursor:pointer">Сохранить</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- Tab: settings -->
+      <sc-if value="{{ atab.settings }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#2a2124;border-radius:0 14px 14px 14px;padding:24px">
+        <div style="color:#fff;font-size:18px;margin-bottom:6px">Интеграции</div>
+        <div style="color:#a87f8b;font-size:13px;margin-bottom:18px">Заполните позже — заявки начнут уходить в Telegram, оплата пойдёт через FrontPad.</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+          <div style="background:#332a2d;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px">
+            <div style="color:#f2e6e9;font-size:15px">Telegram</div>
+            <label style="color:#b8a6ab;font-size:13px">Токен бота
+              <input value="{{ setTgToken }}" onInput="{{ onTgToken }}" placeholder="123456:AA..." style="display:block;width:100%;margin-top:6px;background:#211a1d;border:1px solid #3a2e32;border-radius:10px;padding:10px;color:#fff;font-size:14px;outline:none"/>
+            </label>
+            <label style="color:#b8a6ab;font-size:13px">Chat ID канала
+              <input value="{{ setTgChat }}" onInput="{{ onTgChat }}" placeholder="@sintoam_orders или -100..." style="display:block;width:100%;margin-top:6px;background:#211a1d;border:1px solid #3a2e32;border-radius:10px;padding:10px;color:#fff;font-size:14px;outline:none"/>
+            </label>
+          </div>
+          <div style="background:#332a2d;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px">
+            <div style="color:#f2e6e9;font-size:15px">FrontPad</div>
+            <label style="color:#b8a6ab;font-size:13px">Секретный ключ (API)
+              <input value="{{ setFpKey }}" onInput="{{ onFpKey }}" placeholder="secret key" style="display:block;width:100%;margin-top:6px;background:#211a1d;border:1px solid #3a2e32;border-radius:10px;padding:10px;color:#fff;font-size:14px;outline:none"/>
+            </label>
+            <label style="color:#b8a6ab;font-size:13px">Домен FrontPad
+              <input value="{{ setFpDomain }}" onInput="{{ onFpDomain }}" placeholder="app.frontpad.ru" style="display:block;width:100%;margin-top:6px;background:#211a1d;border:1px solid #3a2e32;border-radius:10px;padding:10px;color:#fff;font-size:14px;outline:none"/>
+            </label>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:18px">
+          <button onClick="{{ saveSettings }}" style="background:#e14b86;color:#fff;border:none;border-radius:20px;padding:11px 26px;font-size:14px;cursor:pointer">Сохранить настройки</button>
+          <sc-if value="{{ settingsSaved }}" hint-placeholder-val="{{ false }}"><span style="color:#8fd67e;font-size:13px">✔ Сохранено</span></sc-if>
+        </div>
+      </div>
+      </sc-if>
+    </div>
+  </section>
+  </sc-if>
+
+  </main>
+
+  <!-- Footer -->
+  <footer style="background:#2a1922;color:#e7d6da;padding:52px 0 28px;margin-top:auto">
+    <div style="max-width:1240px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:32px">
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:22px;letter-spacing:.14em;color:#fff">SINTOAM</div>
+        <div style="font-size:10px;letter-spacing:.42em;color:#c9a24b;margin:4px 0 16px">BEAUTY &amp; ATELIER</div>
+        <p style="font-size:14px;line-height:1.6;color:#b8a6ab;max-width:280px">Бутик красоты и стиля: косметика, парфюм, украшения и аксессуары. Оригинал и забота о каждом клиенте.</p>
+      </div>
+      <div>
+        <div style="font-size:13px;letter-spacing:.05em;color:#e14b86;margin-bottom:14px">МАГАЗИН</div>
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:14px">
+          <span onClick="{{ goCatalog }}" style="cursor:pointer;color:#e7d6da">Каталог</span>
+          <span onClick="{{ goCalc }}" style="cursor:pointer;color:#e7d6da">Калькулятор</span>
+          <span onClick="{{ goReviews }}" style="cursor:pointer;color:#e7d6da">Отзывы</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:13px;letter-spacing:.05em;color:#e14b86;margin-bottom:14px">ИНФО</div>
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:14px">
+          <span onClick="{{ goAbout }}" style="cursor:pointer;color:#e7d6da">О магазине</span>
+          <span onClick="{{ goContacts }}" style="cursor:pointer;color:#e7d6da">Контакты</span>
+          <span onClick="{{ goAccount }}" style="cursor:pointer;color:#e7d6da">Аккаунт</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:13px;letter-spacing:.05em;color:#e14b86;margin-bottom:14px">КОНТАКТЫ</div>
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:14px;color:#b8a6ab">
+          <span>+7 (900) 000-00-00</span>
+          <span>hello@sintoam.ru</span>
+          <span>@sintoam</span>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:1240px;margin:32px auto 0;padding:20px 24px 0;border-top:1px solid #3a2e32;color:#a87f8b;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Sintoam. Все права защищены.</span>
+      <span>Оплата картой · FrontPad · Доставка по РФ</span>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <sc-if value="{{ cartOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:60">
+    <div onClick="{{ toggleCart }}" style="position:absolute;inset:0;background:rgba(44,34,38,.4);animation:fadeIn .2s ease"></div>
+    <div style="position:absolute;top:0;right:0;bottom:0;width:420px;max-width:92vw;background:#fff6f9;box-shadow:-20px 0 50px -20px rgba(44,34,38,.4);display:flex;flex-direction:column;animation:slideIn .25s ease">
+      <div style="padding:22px 24px;border-bottom:1px solid #f3d3de;display:flex;align-items:center">
+        <div style="font-family:'Playfair Display',serif;font-size:22px;color:#3a2230">Корзина</div>
+        <div onClick="{{ toggleCart }}" style="margin-left:auto;cursor:pointer;color:#a87f8b;font-size:22px">✕</div>
+      </div>
+      <sc-if value="{{ hasCart }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;overflow-y:auto;padding:18px 24px;display:flex;flex-direction:column;gap:14px">
+        <sc-for list="{{ cartItems }}" as="ci" hint-placeholder-count="2">
+          <div style="display:flex;gap:14px;align-items:center">
+            <div style="width:64px;height:64px;border-radius:12px;background-color:{{ ci.bg }};background-image:url({{ ci.img }});background-size:cover;background-position:center;flex:none;overflow:hidden"></div>
+            <div style="flex:1">
+              <div style="font-size:14px;color:#3a2230">{{ ci.name }}</div>
+              <div style="font-size:13px;color:#c2306b">{{ ci.pricefmt }}</div>
+              <div style="display:flex;align-items:center;gap:10px;margin-top:6px">
+                <button onClick="{{ ci.dec }}" style="width:26px;height:26px;border:1px solid #edbccd;background:#fff;border-radius:8px;cursor:pointer;color:#9c1f52">−</button>
+                <span style="font-size:14px;min-width:20px;text-align:center">{{ ci.qty }}</span>
+                <button onClick="{{ ci.inc }}" style="width:26px;height:26px;border:1px solid #edbccd;background:#fff;border-radius:8px;cursor:pointer;color:#9c1f52">+</button>
+                <button onClick="{{ ci.remove }}" style="margin-left:auto;background:none;border:none;color:#cf9aad;font-size:12px;cursor:pointer">удалить</button>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="border-top:1px solid #f3d3de;padding:20px 24px">
+        <sc-if value="{{ checkout.hide }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;justify-content:space-between;font-size:15px;color:#6b5460;margin-bottom:6px"><span>Сумма</span><span>{{ subtotalfmt }}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:15px;color:#6b5460;margin-bottom:6px"><span>Доставка</span><span>{{ shippingfmt }}</span></div>
+        <div style="display:flex;justify-content:space-between;font-family:'Playfair Display',serif;font-size:22px;color:#3a2230;margin:8px 0 16px"><span>Итого</span><span>{{ totalfmt }}</span></div>
+        <button onClick="{{ startCheckout }}" style="width:100%;background:#e14b86;color:#fff;border:none;border-radius:24px;padding:14px;font-size:15px;cursor:pointer">Оформить заказ</button>
+        </sc-if>
+        <sc-if value="{{ checkout.show }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="font-size:16px;font-family:'Playfair Display',serif;color:#3a2230">Оформление</div>
+          <input value="{{ co.name }}" onInput="{{ onCoName }}" placeholder="Имя" style="border:1px solid #edbccd;border-radius:10px;padding:11px;font-size:14px;outline:none;color:#2a1922"/>
+          <input value="{{ co.phone }}" onInput="{{ onCoPhone }}" placeholder="Телефон" style="border:1px solid #edbccd;border-radius:10px;padding:11px;font-size:14px;outline:none;color:#2a1922"/>
+          <input value="{{ co.addr }}" onInput="{{ onCoAddr }}" placeholder="Адрес доставки" style="border:1px solid #edbccd;border-radius:10px;padding:11px;font-size:14px;outline:none;color:#2a1922"/>
+          <input value="{{ co.promo }}" onInput="{{ onCoPromo }}" placeholder="Промокод (необязательно)" style="border:1px solid #edbccd;border-radius:10px;padding:11px;font-size:14px;outline:none;color:#2a1922;text-transform:uppercase"/>
+          <div style="display:flex;justify-content:space-between;font-size:14px;color:#9c1f52"><span>Скидка</span><span>−{{ co.discountfmt }}</span></div>
+          <div style="display:flex;justify-content:space-between;font-family:'Playfair Display',serif;font-size:20px;color:#3a2230"><span>К оплате</span><span>{{ co.totalfmt }}</span></div>
+          <button onClick="{{ payOrder }}" style="width:100%;background:#e14b86;color:#fff;border:none;border-radius:24px;padding:14px;font-size:15px;cursor:pointer">Оплатить (FrontPad · демо)</button>
+          <button onClick="{{ cancelCheckout }}" style="width:100%;background:none;border:none;color:#cf9aad;font-size:13px;cursor:pointer">← вернуться к корзине</button>
+        </div>
+        </sc-if>
+      </div>
+      </sc-if>
+      <sc-if value="{{ emptyCart }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:40px;text-align:center">
+        <div style="color:#a87f8b">Корзина пуста</div>
+        <button onClick="{{ goCatalogFromCart }}" style="background:#e14b86;color:#fff;border:none;border-radius:24px;padding:12px 26px;font-size:14px;cursor:pointer">Перейти в каталог</button>
+      </div>
+      </sc-if>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- Order success modal -->
+  <sc-if value="{{ orderPlaced }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:24px">
+    <div onClick="{{ closeSuccess }}" style="position:absolute;inset:0;background:rgba(44,34,38,.5);animation:fadeIn .2s ease"></div>
+    <div style="position:relative;background:#fff;border-radius:22px;padding:40px;max-width:420px;text-align:center;animation:fadeUp .3s ease">
+      <div style="width:64px;height:64px;border-radius:50%;background:#eef6ec;color:#4a7a3f;font-size:32px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px">✓</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:26px;color:#3a2230">Заказ оформлен!</h2>
+      <p style="color:#6b5460;margin:12px 0 6px;font-size:15px">Номер заказа <b>{{ orderPlaced.id }}</b> на сумму <b>{{ orderPlaced.totalfmt }}</b>.</p>
+      <p style="color:#a87f8b;font-size:13px;margin-bottom:22px">Заявка сохранена в панели управления. После подключения Telegram/FrontPad она уйдёт менеджеру автоматически.</p>
+      <button onClick="{{ closeSuccess }}" style="background:#e14b86;color:#fff;border:none;border-radius:24px;padding:13px 34px;font-size:14px;cursor:pointer">Отлично</button>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- Product editor modal -->
+  <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:75;display:flex;align-items:center;justify-content:center;padding:24px">
+    <div onClick="{{ closeEdit }}" style="position:absolute;inset:0;background:rgba(20,15,17,.6);animation:fadeIn .2s ease"></div>
+    <div style="position:relative;background:#2a2124;border:1px solid #3a2e32;border-radius:20px;padding:28px;width:520px;max-width:94vw;max-height:88vh;overflow-y:auto;animation:fadeUp .25s ease">
+      <div style="color:#fff;font-family:'Playfair Display',serif;font-size:22px;margin-bottom:18px">{{ edit.title }}</div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <label style="color:#b8a6ab;font-size:13px">Название
+          <input value="{{ edit.name }}" onInput="{{ onEditName }}" style="display:block;width:100%;margin-top:6px;background:#211a1d;border:1px solid #3a2e32;border-radius:10px;padding:11px;color:#fff;font-size:14px;outline:none"/>
+        </label>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px">
+          <label style="color:#b8a6ab;font-size:13px">Категория
+            <select value="{{ edit.cat }}" onChange="{{ onEditCat }}" style="display:block;width:100%;margin-top:6px;background:#211a1d;border:1px solid #3a2e32;border-radius:10px;padding:11px;color:#fff;font-size:14px;outline:none">
+              <sc-for list="{{ catOptions }}" as="c" hint-placeholder-count="8"><option value="{{ c.id }}">{{ c.name }}</option></sc-for>
+            </select>
+          </label>
+          <label style="color:#b8a6ab;font-size:13px">Бейдж (ХИТ / NEW / SALE)
+            <input value="{{ edit.badge }}" onInput="{{ onEditBadge }}" placeholder="необязательно" style="display:block;width:100%;margin-top:6px;background:#211a1d;border:1px solid #3a2e32;border-radius:10px;padding:11px;color:#fff;font-size:14px;outline:none"/>
+          </label>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px">
+          <label style="color:#b8a6ab;font-size:13px">Цена, ₽
+            <input type="number" value="{{ edit.price }}" onInput="{{ onEditPrice }}" style="display:block;width:100%;margin-top:6px;background:#211a1d;border:1px solid #3a2e32;border-radius:10px;padding:11px;color:#fff;font-size:14px;outline:none"/>
+          </label>
+          <label style="color:#b8a6ab;font-size:13px">Старая цена, ₽
+            <input type="number" value="{{ edit.old }}" onInput="{{ onEditOld }}" placeholder="необязательно" style="display:block;width:100%;margin-top:6px;background:#211a1d;border:1px solid #3a2e32;border-radius:10px;padding:11px;color:#fff;font-size:14px;outline:none"/>
+          </label>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px">
+          <label style="color:#b8a6ab;font-size:13px">Рейтинг (1–5)
+            <input type="number" value="{{ edit.rating }}" onInput="{{ onEditRating }}" style="display:block;width:100%;margin-top:6px;background:#211a1d;border:1px solid #3a2e32;border-radius:10px;padding:11px;color:#fff;font-size:14px;outline:none"/>
+          </label>
+          <label style="color:#b8a6ab;font-size:13px">Кол-во отзывов
+            <input type="number" value="{{ edit.cnt }}" onInput="{{ onEditCnt }}" style="display:block;width:100%;margin-top:6px;background:#211a1d;border:1px solid #3a2e32;border-radius:10px;padding:11px;color:#fff;font-size:14px;outline:none"/>
+          </label>
+        </div>
+        <label style="color:#b8a6ab;font-size:13px">Описание
+          <textarea value="{{ edit.desc }}" onInput="{{ onEditDesc }}" rows="3" style="display:block;width:100%;margin-top:6px;background:#211a1d;border:1px solid #3a2e32;border-radius:10px;padding:11px;color:#fff;font-size:14px;outline:none;resize:vertical"></textarea>
+        </label>
+        <div style="font-size:12px;color:#a87f8b">Фото товара вы загрузите позже в этом поле (плейсхолдер задаёт цвет карточки).</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:22px">
+        <button onClick="{{ saveEdit }}" style="background:#e14b86;color:#fff;border:none;border-radius:22px;padding:12px 28px;font-size:14px;cursor:pointer">Сохранить</button>
+        <button onClick="{{ closeEdit }}" style="background:#3a2e32;color:#e7d6da;border:none;border-radius:22px;padding:12px 24px;font-size:14px;cursor:pointer">Отмена</button>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- Toast -->
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:80;background:#2a1922;color:#fff;padding:13px 24px;border-radius:26px;font-size:14px;box-shadow:0 14px 34px -14px rgba(44,34,38,.6);animation:fadeUp .25s ease">{{ toast }}</div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  static CATS = [
+    {id:'skincare', name:'Уход за лицом', bg:'#f3dbe0', img:'uploads/5395724464751842881.jpg'},
+    {id:'care',     name:'Уходовая косметика', bg:'#efd6cf', img:'uploads/5395724464751842872.jpg'},
+    {id:'makeup',   name:'Декоративная косметика', bg:'#fbdbe6', img:'uploads/5395724464751842884.jpg'},
+    {id:'parfum',   name:'Парфюм', bg:'#e7d3dd', img:'uploads/5395724464751842878.jpg'},
+    {id:'jewelry',  name:'Ювелирные изделия', bg:'#ecdcc6', img:'uploads/5395724464751842870.jpg'},
+    {id:'watches',  name:'Часы', bg:'#dcd6cc', img:'uploads/5395724464751842869.jpg'},
+    {id:'bags',     name:'Сумки', bg:'#e6d2c8', img:'uploads/5395724464751842877.jpg'},
+    {id:'shoes',    name:'Обувь', bg:'#e3d3d0', img:'uploads/5395724464751842874.jpg'},
+  ];
+  static ADMIN = { login:'Achmurzaeva', pass:'Sintoam' };
+
+  constructor(props){
+    super(props);
+    let db = null, cart = [];
+    try { db = JSON.parse(localStorage.getItem('sintoam_db_v3')); } catch(e){}
+    try { cart = JSON.parse(localStorage.getItem('sintoam_cart')) || []; } catch(e){}
+    if(!db) db = Component.seed();
+    this.state = {
+      view:'home', productId:null, cartOpen:false, cart,
+      catFilter:'all', sort:'pop', search:'',
+      calcTab:'routine', skin:'', budget:6000, routine:null,
+      oc:{amount:5000, promo:'', useBonus:false},
+      acc:'menu', adminEmail:'', adminPass:'', adminError:'', adminTab:'catalog',
+      editing:null, np:{code:'', percent:''}, settingsSaved:false,
+      lead:{name:'',phone:'',msg:''}, leadSent:false,
+      co:{name:'',phone:'',addr:'',promo:''}, checkingOut:false, orderPlaced:null,
+      toast:'', db,
+    };
+    this._toastT = null;
+  }
+
+  static seed(){
+    const p = (id,name,cat,price,old,badge,rating,cnt,img,desc)=>({id,name,cat,price,old,badge,rating,cnt,bg:'#fbdbe6',img:'uploads/5395724464751842'+img+'.jpg',desc});
+    return {
+      products:[
+        p('mk1','Набор YARA Professional','makeup',1890,2290,'ХИТ',5,128,'868','Профессиональный набор YARA: тональная основа Invisible, пудра Perfect Cover, primer и brow wax. Стойкое покрытие на весь день.'),
+        p('mk2','Палетка Charlotte · Pink','makeup',2490,null,'NEW',5,63,'884','Розовая коллекция теней, румян и хайлайтеров с зеркальным блеском. Нежные оттенки для сияющего макияжа.'),
+        p('mk3','Румяна винтаж, серебро','makeup',1290,1590,'SALE',4.5,74,'871','Компактные румяна и тени в винтажном серебряном корпусе с гравировкой. Коллекционный дизайн.'),
+        p('mk4','Помада Dior / YSL','makeup',1690,null,null,4.5,150,'879','Люксовые оттенки помад с ухаживающей формулой. Насыщенный цвет и деликатный блеск.'),
+        p('mk5','Хайлайтер и тени mini','makeup',1490,null,'ХИТ',5,92,'882','Набор мини-хайлайтеров и теней в розовой гамме. Huda, Fenty, Dior — сияние на каждый день.'),
+        p('ac1','Поднос-органайзер LV','makeup',1990,null,null,4.5,29,'865','Стильный поднос-органайзер с монограммой для косметики и украшений.'),
+        p('sk1','BB-крем Cover SPF','skincare',990,null,'NEW',4.5,56,'881','BB-крем с SPF и тональные основы Enchanted Skin. Ровный тон и защита кожи.'),
+        p('ca1','Уходовый набор Lavender','care',1690,1990,'ХИТ',5,92,'872','Набор ухода: молочко, крем для рук, повязка и travel-аксессуары в нежной лавандовой гамме.'),
+        p('pf1','Via Pinky · Lost Cherry','parfum',1290,null,'ХИТ',5,58,'866','Тёплый вечерний аромат с нотами вишни и специй. Стойкость до 8 часов.'),
+        p('pf2','Парфюм Via Pinky · ассорти','parfum',990,1290,null,4.5,41,'878','Ароматы-диффузоры Via Pinky и восточные парфюмы. Богатый выбор на любой вкус.'),
+        p('jw1','Украшения из серебра 925','jewelry',2490,null,'NEW',5,37,'870','Серьги, кулоны и браслеты из серебра 925 пробы в подарочной упаковке.'),
+        p('jw2','Ювелирная витрина Gold','jewelry',3490,null,null,5,22,'869','Золотистые украшения и часы с цирконами. Праздничный блеск для особых случаев.'),
+        p('wt1','Часы женские Classic','watches',3900,4590,'SALE',4.5,48,'869','Элегантные женские часы в стальном и золотистом корпусе. Подарочная коробка в комплекте.'),
+        p('bg1','Сумка Miu · quilted','bags',2890,null,'ХИТ',4.5,52,'877','Компактная стёганая сумка-кроссбоди с цепочкой. Оттенки: чёрный, голубой, пудра.'),
+        p('bg2','Сумка стразы Silver','bags',3290,3890,null,5,38,'873','Вечерняя сумка с кристаллами и жемчужной цепочкой. Для особых случаев.'),
+        p('sh1','Обувь — новинки сезона','shoes',2990,null,null,4.5,44,'874','Женская обувь: балетки, лоферы и босоножки. Ассортимент в магазине Sintoam.'),
+      ],
+      orders:[],
+      promos:[ {code:'SINTOAM10', percent:10, active:true}, {code:'GLOW15', percent:15, active:true} ],
+      reviews:[
+        {name:'Анна К.', rating:5, date:'12 июня 2026', text:'Заказала сыворотку и крем — кожа реально засияла через неделю. Упаковка красивая, всё оригинал.', product:'Сыворотка Radiance Glow'},
+        {name:'Марина Д.', rating:5, date:'3 июня 2026', text:'Быстрая доставка, приятные бонусы за заказ. Парфюм держится весь день, буду брать ещё.', product:'Парфюм Eau de Lumière'},
+        {name:'Ольга П.', rating:4.5, date:'28 мая 2026', text:'Серьги из серебра шикарные, не темнеют. Приятно, что есть возврат — но он не понадобился.', product:'Серьги-кольца, серебро 925'},
+        {name:'Екатерина В.', rating:5, date:'19 мая 2026', text:'Пользуюсь калькулятором подбора — очень удобно собрать уход под свой бюджет. Спасибо!', product:'Набор ухода'},
+        {name:'Дарья С.', rating:5, date:'10 мая 2026', text:'Помада не сушит губы, цвет как на фото. Менеджер быстро ответил в телеграме.', product:'Помада Velvet Matte'},
+        {name:'Ирина Л.', rating:4.5, date:'2 мая 2026', text:'Часы Classic Rose — прелесть, смотрятся дороже своей цены. Рекомендую магазин.', product:'Часы Classic Rose'},
+      ],
+      settings:{ tgToken:'', tgChat:'', fpKey:'', fpDomain:'', cashback:5, freeShip:5000, shipCost:400 },
+    };
+  }
+
+  // ---- persistence ----
+  saveDb(db){ try{ localStorage.setItem('sintoam_db_v3', JSON.stringify(db)); }catch(e){} this.setState({db}); }
+  saveCart(cart){ try{ localStorage.setItem('sintoam_cart', JSON.stringify(cart)); }catch(e){} this.setState({cart}); }
+  toast(msg){ this.setState({toast:msg}); clearTimeout(this._toastT); this._toastT=setTimeout(()=>this.setState({toast:''}),2200); }
+
+  // ---- helpers ----
+  fmt(n){ return Math.round(n).toLocaleString('ru-RU')+' ₽'; }
+  stars(r){ const full=Math.floor(r); return '★'.repeat(full)+(r%1?'½':''); }
+  catName(id){ const c=Component.CATS.find(c=>c.id===id); return c?c.name:id; }
+  prod(id){ return this.state.db.products.find(p=>p.id===id); }
+
+  cartCount(){ return this.state.cart.reduce((s,c)=>s+c.qty,0); }
+  subtotal(){ return this.state.cart.reduce((s,c)=>{ const p=this.prod(c.id); return s+(p?p.price*c.qty:0); },0); }
+  shipping(sub){ const st=this.state.db.settings; return sub>=st.freeShip||sub===0?0:st.shipCost; }
+  activePromo(code){ if(!code) return null; return this.state.db.promos.find(d=>d.active && d.code.toUpperCase()===code.trim().toUpperCase())||null; }
+
+  // ---- nav ----
+  go(view){ this.setState({view, cartOpen:false, acc: view==='account'?'menu':this.state.acc}); window.scrollTo({top:0}); }
+  openProduct(id){ this.setState({view:'product', productId:id}); window.scrollTo({top:0}); }
+  selectCat(id){ this.setState({view:'catalog', catFilter:id}); window.scrollTo({top:0}); }
+
+  // ---- cart ----
+  add(id, qty=1){ const cart=[...this.state.cart]; const it=cart.find(c=>c.id===id); if(it) it.qty+=qty; else cart.push({id,qty}); this.saveCart(cart); this.toast('Добавлено в корзину'); }
+  setQty(id,d){ let cart=this.state.cart.map(c=>c.id===id?{...c,qty:c.qty+d}:c).filter(c=>c.qty>0); this.saveCart(cart); }
+  removeItem(id){ this.saveCart(this.state.cart.filter(c=>c.id!==id)); }
+
+  // ---- checkout ----
+  placeOrder(){
+    const sub=this.subtotal(); const promo=this.activePromo(this.state.co.promo);
+    const disc=promo?Math.round(sub*promo.percent/100):0;
+    const ship=this.shipping(sub); const total=sub-disc+ship;
+    const id='SN-'+Math.floor(1000+Math.random()*9000);
+    const items=this.state.cart.map(c=>{const p=this.prod(c.id);return `${p?p.name:c.id} ×${c.qty}`;}).join(', ');
+    const order={ id, date:new Date().toLocaleString('ru-RU'), name:this.state.co.name||'—', phone:this.state.co.phone||'—', addr:this.state.co.addr||'—', items, total, status:'Новый', type:'order' };
+    const db={...this.state.db, orders:[order,...this.state.db.orders]};
+    this.saveDb(db); this.saveCart([]);
+    this.setState({cartOpen:false, checkingOut:false, co:{name:'',phone:'',addr:'',promo:''}, orderPlaced:{id, totalfmt:this.fmt(total)}});
+  }
+
+  sendLead(){
+    if(!this.state.lead.name || !this.state.lead.phone){ this.toast('Укажите имя и телефон'); return; }
+    const order={ id:'ЗВ-'+Math.floor(1000+Math.random()*9000), date:new Date().toLocaleString('ru-RU'), name:this.state.lead.name, phone:this.state.lead.phone, addr:'—', items:'Заявка с сайта: '+(this.state.lead.msg||'—'), total:0, status:'Новый', type:'lead' };
+    this.saveDb({...this.state.db, orders:[order,...this.state.db.orders]});
+    this.setState({leadSent:true, lead:{name:'',phone:'',msg:''}});
+  }
+
+  // ---- admin ----
+  doAdminLogin(){
+    const {adminEmail,adminPass}=this.state;
+    if(adminEmail.trim()===Component.ADMIN.login && adminPass===Component.ADMIN.pass){
+      this.setState({view:'admin', adminError:'', adminPass:'', adminTab:'catalog'});
+      window.scrollTo({top:0});
+    } else { this.setState({adminError:'Неверный логин или пароль'}); }
+  }
+  adminNew(){ this.setState({editing:{ id:'new-'+Date.now(), name:'', cat:'skincare', price:'', old:'', badge:'', rating:5, cnt:0, bg:'hsl(340 42% 88%)', desc:'', _new:true }}); }
+  adminEdit(id){ this.setState({editing:{...this.prod(id)}}); }
+  adminDelete(id){ this.saveDb({...this.state.db, products:this.state.db.products.filter(p=>p.id!==id)}); this.toast('Товар удалён'); }
+  saveEditing(){
+    const e=this.state.editing; if(!e.name || !e.price){ this.toast('Заполните название и цену'); return; }
+    const item={ ...e, price:Number(e.price), old:e.old?Number(e.old):null, cnt:Number(e.cnt)||0, rating:Number(e.rating)||5 };
+    delete item._new;
+    let products=[...this.state.db.products];
+    const i=products.findIndex(p=>p.id===e.id);
+    if(i>=0) products[i]=item; else products.unshift({...item, id:'p'+Date.now()});
+    this.saveDb({...this.state.db, products}); this.setState({editing:null}); this.toast('Сохранено');
+  }
+  editField(k,v){ this.setState({editing:{...this.state.editing,[k]:v}}); }
+
+  togglePromo(code){ this.saveDb({...this.state.db, promos:this.state.db.promos.map(d=>d.code===code?{...d,active:!d.active}:d)}); }
+  delPromo(code){ this.saveDb({...this.state.db, promos:this.state.db.promos.filter(d=>d.code!==code)}); }
+  addPromo(){ const {code,percent}=this.state.np; if(!code||!percent) return; this.saveDb({...this.state.db, promos:[...this.state.db.promos, {code:code.toUpperCase(), percent:Number(percent), active:true}]}); this.setState({np:{code:'',percent:''}}); }
+  setSetting(k,v){ this.saveDb({...this.state.db, settings:{...this.state.db.settings,[k]:v}}); this.setState({settingsSaved:false}); }
+  saveSettings(){ this.setState({settingsSaved:true}); this.toast('Настройки сохранены'); setTimeout(()=>this.setState({settingsSaved:false}),2500); }
+  markOrderDone(id){ this.saveDb({...this.state.db, orders:this.state.db.orders.map(o=>o.id===id?{...o,status:'Выполнен'}:o)}); }
+  delOrder(id){ this.saveDb({...this.state.db, orders:this.state.db.orders.filter(o=>o.id!==id)}); }
+
+  // ---- calculator: routine ----
+  buildRoutine(){
+    if(!this.state.skin){ this.toast('Выберите тип кожи'); return; }
+    const pool=this.state.db.products.filter(p=>p.cat==='skincare'||p.cat==='care').sort((a,b)=>a.price-b.price);
+    const picked=[]; let sum=0;
+    for(const p of pool){ if(sum+p.price<=this.state.budget){ picked.push(p); sum+=p.price; } }
+    if(picked.length===0 && pool.length){ picked.push(pool[0]); }
+    this.setState({routine:picked});
+  }
+  addRoutineToCart(){ let cart=[...this.state.cart]; this.state.routine.forEach(p=>{ const it=cart.find(c=>c.id===p.id); if(it) it.qty++; else cart.push({id:p.id,qty:1}); }); this.saveCart(cart); this.toast('Набор добавлен в корзину'); }
+
+  renderVals(){
+    const s=this.state, db=s.db;
+    const fmt=n=>this.fmt(n);
+    const decorate=p=>({ ...p, pricefmt:fmt(p.price), oldfmt:p.old?fmt(p.old):'', old:!!p.old, hasImg:!!p.img, noImg:!p.img, catName:this.catName(p.cat), stars:this.stars(p.rating), open:()=>this.openProduct(p.id), add:()=>this.add(p.id), buyNow:()=>{this.add(p.id);this.setState({cartOpen:true});} });
+
+    // catalog filter
+    let list=db.products.filter(p=>s.catFilter==='all'||p.cat===s.catFilter);
+    if(s.search.trim()){ const q=s.search.toLowerCase(); list=list.filter(p=>p.name.toLowerCase().includes(q)||this.catName(p.cat).toLowerCase().includes(q)); }
+    const sortMap={ cheap:(a,b)=>a.price-b.price, exp:(a,b)=>b.price-a.price, rating:(a,b)=>b.rating-a.rating, pop:(a,b)=>b.cnt-a.cnt };
+    list=[...list].sort(sortMap[s.sort]||sortMap.pop);
+
+    const cur=this.prod(s.productId)||db.products[0];
+
+    // cart
+    const cartItems=s.cart.map(c=>{ const p=this.prod(c.id); if(!p) return null; return { name:p.name, bg:p.bg, img:p.img, hasImg:!!p.img, pricefmt:fmt(p.price), qty:c.qty, inc:()=>this.setQty(c.id,1), dec:()=>this.setQty(c.id,-1), remove:()=>this.removeItem(c.id) }; }).filter(Boolean);
+    const sub=this.subtotal(); const ship=this.shipping(sub);
+    const coPromo=this.activePromo(s.co.promo); const coDisc=coPromo?Math.round(sub*coPromo.percent/100):0;
+    const coTotal=sub-coDisc+ship;
+
+    // order calculator
+    const ocSub=Number(s.oc.amount)||0;
+    const ocPromo=this.activePromo(s.oc.promo); const ocDisc=ocPromo?Math.round(ocSub*ocPromo.percent/100):0;
+    const bonusBal=1200;
+    const ocBonusUsed=s.oc.useBonus?Math.min(bonusBal, Math.round((ocSub-ocDisc)*0.5)):0;
+    const ocShip=this.shipping(ocSub);
+    const ocTotal=Math.max(0, ocSub-ocDisc-ocBonusUsed+ocShip);
+    const ocCashback=Math.round(ocTotal*(db.settings.cashback/100));
+
+    // routine calc
+    const routineItems=(s.routine||[]).map(decorate);
+    const routineFull=(s.routine||[]).reduce((a,p)=>a+p.price,0);
+    const routineTotal=Math.round(routineFull*0.9);
+
+    const tabStyle=on=>({bg:on?'#e14b86':'#fff', color:on?'#fff':'#9c1f52'});
+
+    const adminTabsDef=[
+      {id:'catalog', name:'Каталог'},
+      {id:'orders', name:'Заявки'},
+      {id:'promo', name:'Скидки и бонусы'},
+      {id:'settings', name:'Интеграции'},
+    ];
+    const newOrders=db.orders.filter(o=>o.status==='Новый').length;
+
+    return {
+      // nav
+      goHome:()=>this.go('home'), goCatalog:()=>this.go('catalog'), goCalc:()=>this.go('calc'),
+      goReviews:()=>this.go('reviews'), goAbout:()=>this.go('about'), goContacts:()=>this.go('contacts'), goAccount:()=>this.go('account'),
+      goCatalogFromCart:()=>this.go('catalog'),
+      v:{ home:s.view==='home', catalog:s.view==='catalog', product:s.view==='product', calc:s.view==='calc', reviews:s.view==='reviews', about:s.view==='about', contacts:s.view==='contacts', account:s.view==='account', admin:s.view==='admin' },
+
+      // header/search/cart
+      search:s.search, onSearch:e=>this.setState({search:e.target.value, view: s.view==='catalog'?'catalog':s.view}),
+      onSearchKey:e=>{ if(e.key==='Enter') this.go('catalog'); },
+      toggleCart:()=>this.setState({cartOpen:!s.cartOpen, checkingOut:false}),
+      cartOpen:s.cartOpen, hasCart:s.cart.length>0, emptyCart:s.cart.length===0, cartCount:this.cartCount(),
+
+      // home
+      trust:[ {title:'Бесплатная доставка',sub:'при заказе от 5 000 ₽'}, {title:'Лёгкий возврат',sub:'30 дней на возврат'}, {title:'Безопасная оплата',sub:'картой · FrontPad'}, {title:'Поддержка',sub:'всегда на связи'} ],
+      cats:Component.CATS.map(c=>({ name:c.name, bg:c.bg, img:c.img, open:()=>this.selectCat(c.id) })),
+      bestSellers:db.products.filter(p=>p.badge==='ХИТ'||p.rating>=5).slice(0,4).map(decorate),
+      why:[
+        {no:'01',title:'Только оригинал',text:'Прямые поставки и проверенные бренды. Никаких подделок — гарантия на всю продукцию.'},
+        {no:'02',title:'Честные цены',text:'Регулярные акции, промокоды и бонусная программа с кэшбэком за каждый заказ.'},
+        {no:'03',title:'Забота о клиенте',text:'Поможем подобрать уход по типу кожи, ответим в Telegram и оформим быстрый возврат.'},
+        {no:'04',title:'Быстрая доставка',text:'Отправляем по всей России, бесплатно от 5 000 ₽. Аккуратная упаковка.'},
+        {no:'05',title:'Всё в одном месте',text:'Косметика, парфюм, украшения и аксессуары — собрали красоту и стиль под одной крышей.'},
+        {no:'06',title:'Программа лояльности',text:'Копите бонусы и получайте персональные скидки на любимые товары.'},
+      ],
+
+      heroImg:'uploads/5395724464751842884.jpg',
+      storeFrontImg:'uploads/5395724464751842874.jpg',
+      storePhotos:[
+        {img:'uploads/5395724464751842874.jpg',cap:'Наш магазин'},
+        {img:'uploads/5395724464751842880.jpg',cap:'Внутри Sintoam'},
+        {img:'uploads/5395724464751842867.jpg',cap:'Фотозона'},
+        {img:'uploads/5395724464751842876.jpg',cap:'Витрина косметики'},
+        {img:'uploads/5395724464751842883.jpg',cap:'Вечером'},
+        {img:'uploads/5395724464751842875.jpg',cap:'Подарочная упаковка'},
+      ],
+
+      // catalog
+      catalogCount:list.length,
+      products:list.map(decorate),
+      hasResults:list.length>0, noResults:list.length===0,
+      filterCats:[{id:'all',name:'Все товары'}].concat(Component.CATS).map(fc=>{ const on=s.catFilter===fc.id; const count=fc.id==='all'?db.products.length:db.products.filter(p=>p.cat===fc.id).length; return { name:fc.name, count, bg:on?'#fddbe6':'transparent', color:on?'#c2306b':'#6b5460', select:()=>this.setState({catFilter:fc.id}) }; }),
+      sort:s.sort, onSort:e=>this.setState({sort:e.target.value}),
+
+      // product
+      cur:decorate(cur),
+
+      // calculator
+      calc:{ routine:s.calcTab==='routine', order:s.calcTab==='order', tabR:tabStyle(s.calcTab==='routine'), tabO:tabStyle(s.calcTab==='order') },
+      calcTabRoutine:()=>this.setState({calcTab:'routine'}), calcTabOrder:()=>this.setState({calcTab:'order'}),
+      skinTypes:['Нормальная','Сухая','Жирная','Комбинированная','Чувствительная'].map(n=>({ name:n, bg:s.skin===n?'#e14b86':'#fff', color:s.skin===n?'#fff':'#6b5460', select:()=>this.setState({skin:n}) })),
+      budget:s.budget, budgetfmt:fmt(s.budget), onBudget:e=>this.setState({budget:Number(e.target.value)}),
+      buildRoutine:()=>this.buildRoutine(),
+      hasRoutine:!!(s.routine&&s.routine.length), routineItems,
+      routineFullfmt:fmt(routineFull), routineTotalfmt:fmt(routineTotal), addRoutineToCart:()=>this.addRoutineToCart(),
+      oc:{ amount:s.oc.amount, promo:s.oc.promo, useBonus:s.oc.useBonus, subfmt:fmt(ocSub), discountfmt:fmt(ocDisc), promoLabel:ocPromo?('('+ocPromo.percent+'%)'):'', bonusUsedfmt:fmt(ocBonusUsed), shipfmt:ocShip===0?'бесплатно':fmt(ocShip), totalfmt:fmt(ocTotal), cashbackfmt:fmt(ocCashback) },
+      onOcAmount:e=>this.setState({oc:{...s.oc,amount:e.target.value}}),
+      onOcPromo:e=>this.setState({oc:{...s.oc,promo:e.target.value}}),
+      onOcBonus:e=>this.setState({oc:{...s.oc,useBonus:e.target.checked}}),
+      bonusBalancefmt:fmt(bonusBal),
+
+      // reviews
+      reviews:db.reviews.map(r=>({ ...r, initial:r.name.charAt(0), stars:this.stars(r.rating) })),
+      reviewsTotal:db.reviews.length,
+
+      // contacts / lead
+      leadSent:s.leadSent, leadForm:!s.leadSent,
+      lead:s.lead, onLeadName:e=>this.setState({lead:{...s.lead,name:e.target.value}}), onLeadPhone:e=>this.setState({lead:{...s.lead,phone:e.target.value}}), onLeadMsg:e=>this.setState({lead:{...s.lead,msg:e.target.value}}),
+      sendLead:()=>this.sendLead(),
+
+      // account
+      acc:{ menu:s.acc==='menu', client:s.acc==='client', admin:s.acc==='admin' },
+      accClientLogin:()=>this.setState({acc:'client'}), accAdminLogin:()=>this.setState({acc:'admin'}), accBack:()=>this.setState({acc:'menu',adminError:''}),
+      adminEmail:s.adminEmail, adminPass:s.adminPass, adminError:s.adminError,
+      onAdminEmail:e=>this.setState({adminEmail:e.target.value}), onAdminPass:e=>this.setState({adminPass:e.target.value}),
+      onAdminKey:e=>{ if(e.key==='Enter') this.doAdminLogin(); }, doAdminLogin:()=>this.doAdminLogin(),
+
+      // admin
+      adminTabs:adminTabsDef.map(t=>({ name:t.name, bg:s.adminTab===t.id?'#2a2124':'#3a2e32', color:s.adminTab===t.id?'#fff':'#b8a6ab', badge:t.id==='orders'&&newOrders>0, badgeN:newOrders, select:()=>this.setState({adminTab:t.id}) })),
+      atab:{ catalog:s.adminTab==='catalog', orders:s.adminTab==='orders', promo:s.adminTab==='promo', settings:s.adminTab==='settings' },
+      adminLogout:()=>this.setState({view:'account', acc:'menu', adminEmail:'', adminPass:''}),
+      adminCount:db.products.length,
+      adminProducts:db.products.map(p=>({ name:p.name, bg:p.bg, img:p.img, hasImg:!!p.img, badge:p.badge, catName:this.catName(p.cat), pricefmt:fmt(p.price), oldfmt:p.old?fmt(p.old):'—', edit:()=>this.adminEdit(p.id), del:()=>this.adminDelete(p.id) })),
+      adminNew:()=>this.adminNew(),
+      editing:!!s.editing,
+      edit:s.editing?{ title:s.editing._new?'Новый товар':'Изменить товар', name:s.editing.name, cat:s.editing.cat, badge:s.editing.badge||'', price:s.editing.price, old:s.editing.old||'', rating:s.editing.rating, cnt:s.editing.cnt, desc:s.editing.desc }:{ title:'', name:'', cat:'skincare', badge:'', price:'', old:'', rating:5, cnt:0, desc:'' },
+      catOptions:Component.CATS,
+      onEditName:e=>this.editField('name',e.target.value), onEditCat:e=>this.editField('cat',e.target.value),
+      onEditBadge:e=>this.editField('badge',e.target.value), onEditPrice:e=>this.editField('price',e.target.value),
+      onEditOld:e=>this.editField('old',e.target.value), onEditRating:e=>this.editField('rating',e.target.value),
+      onEditCnt:e=>this.editField('cnt',e.target.value), onEditDesc:e=>this.editField('desc',e.target.value),
+      saveEdit:()=>this.saveEditing(), closeEdit:()=>this.setState({editing:null}),
+      ordersCount:db.orders.length, hasOrders:db.orders.length>0, noOrders:db.orders.length===0,
+      adminOrders:db.orders.map(o=>({ title:(o.type==='lead'?'Заявка ':'Заказ ')+o.id, date:o.date, status:o.status, statusBg:o.status==='Выполнен'?'#2f4a2c':'#5a3a1c', statusColor:o.status==='Выполнен'?'#c8e4c0':'#f0cf9c', totalfmt:o.total?fmt(o.total):'—', contact:o.name+' · '+o.phone+(o.addr&&o.addr!=='—'?' · '+o.addr:''), items:o.items, markDone:()=>this.markOrderDone(o.id), del:()=>this.delOrder(o.id) })),
+      adminPromos:db.promos.map(d=>({ code:d.code, percent:d.percent, tLabel:d.active?'вкл':'выкл', tBg:d.active?'#2f4a2c':'#4a3a1c', tColor:d.active?'#c8e4c0':'#f0cf9c', toggle:()=>this.togglePromo(d.code), del:()=>this.delPromo(d.code) })),
+      np:s.np, onNpCode:e=>this.setState({np:{...s.np,code:e.target.value}}), onNpPercent:e=>this.setState({np:{...s.np,percent:e.target.value}}), addPromo:()=>this.addPromo(),
+      setCashback:db.settings.cashback, onCashback:e=>this.setSetting('cashback',Number(e.target.value)),
+      setFreeShip:db.settings.freeShip, onFreeShip:e=>this.setSetting('freeShip',Number(e.target.value)),
+      setShipCost:db.settings.shipCost, onShipCost:e=>this.setSetting('shipCost',Number(e.target.value)),
+      setTgToken:db.settings.tgToken, onTgToken:e=>this.setSetting('tgToken',e.target.value),
+      setTgChat:db.settings.tgChat, onTgChat:e=>this.setSetting('tgChat',e.target.value),
+      setFpKey:db.settings.fpKey, onFpKey:e=>this.setSetting('fpKey',e.target.value),
+      setFpDomain:db.settings.fpDomain, onFpDomain:e=>this.setSetting('fpDomain',e.target.value),
+      saveSettings:()=>this.saveSettings(), settingsSaved:s.settingsSaved,
+
+      // cart totals + checkout
+      cartItems, subtotalfmt:fmt(sub), shippingfmt:ship===0?'бесплатно':fmt(ship), totalfmt:fmt(sub-coDisc+ship),
+      checkout:{ hide:!s.checkingOut, show:s.checkingOut },
+      startCheckout:()=>this.setState({checkingOut:true}), cancelCheckout:()=>this.setState({checkingOut:false}),
+      co:{ name:s.co.name, phone:s.co.phone, addr:s.co.addr, promo:s.co.promo, discountfmt:fmt(coDisc), totalfmt:fmt(coTotal) },
+      onCoName:e=>this.setState({co:{...s.co,name:e.target.value}}), onCoPhone:e=>this.setState({co:{...s.co,phone:e.target.value}}),
+      onCoAddr:e=>this.setState({co:{...s.co,addr:e.target.value}}), onCoPromo:e=>this.setState({co:{...s.co,promo:e.target.value}}),
+      payOrder:()=>{ if(!s.co.name||!s.co.phone){ this.toast('Укажите имя и телефон'); return; } this.placeOrder(); },
+      orderPlaced:s.orderPlaced, closeSuccess:()=>this.setState({orderPlaced:null}),
+
+      toast:s.toast,
+    };
+  }
+}
+</script>
+</body>
+</html>
